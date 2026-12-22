@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'">
+  <title>Teacher Page · Amara's Data Desk</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="game-page teacher-page">
+  <header class="topbar">
+    <a class="back" href="../">← Data desk</a>
+    <h1>Teacher page</h1>
+  </header>
+
+  <main class="game teacher">
+    <section class="share-card">
+      <div class="share-text">
+        <h2>Share the site</h2>
+        <p class="site-url">gdrutz-blip.github.io/unit7game</p>
+        <p>Post the link in Google Classroom, or write it on the board. Students type the address on a Chromebook or a phone.</p>
+        <div class="actions no-print">
+          <button type="button" class="btn primary" id="print-page">Print this page</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to use it</h2>
+      <ul>
+        <li><strong>After each lesson:</strong> every lesson has its own game. Students play it to review, in class as an early-finisher task or at home.</li>
+        <li><strong>At home:</strong> post the link in Google Classroom with the lesson’s game named, for example “Play Trend Spotter after Lesson 3.”</li>
+        <li><strong>Halfway Check:</strong> mixes Lessons 1 and 2. There is no mid-unit review in the unit plan, so use it as a quick check if you want one.</li>
+        <li><strong>During the project:</strong> Infographic Studio practises percents, honest headlines, the infographic checklist and choosing graphs.</li>
+        <li><strong>Unit review:</strong> students pick the games for the lessons they found hardest, then try Deadline Day. It mixes the whole unit in the order of the test.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How each game works</h2>
+      <ul>
+        <li>Each round has 6 questions (Halfway Check has 7, Deadline Day has 10). The data is new every time.</li>
+        <li>Means and percents are rounded to one decimal place; the game accepts a small rounding difference.</li>
+        <li>After <strong>one</strong> wrong try, students get a hint that uses the lesson’s key move. Common mistakes get their own feedback, for example the percent instead of the angle, the middle of an unsorted list as the median, counting both ends of an interval, mixing up direction and strength, comparing bar heights when the axis starts above 0, or claiming cause.</li>
+        <li>After a <strong>second</strong> wrong try, the game shows the worked solution. Students can then press <strong>Try a similar one</strong> for the same kind of question with new data. Practice questions don’t change their points.</li>
+        <li>Scoring: 2 points for a first-try answer, 1 for a second try. A finished round earns 1 to 3 stars, and the stop on the home screen gets a star.</li>
+        <li>Graphs (scatter plots with lines of best fit, bar graphs with a cut-off axis) are drawn on the page, with a text description for screen readers.</li>
+        <li>There are no timers. Nothing flashes.</li>
+        <li><strong>Calculator and Toolkit:</strong> every game has a 🧮 Calculator and a 📐 Toolkit with the key words, mean, median and range, “Which graph?”, circle graph angles, describing a relationship and the fact-check list. Both are closed until a student opens them. To turn the calculator off for the whole site, change <code>ENABLED</code> to <code>false</code> at the top of <code>assets/js/calculator.js</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>The games</h2>
+      <div class="table-wrap">
+        <table class="teacher-table">
+          <thead><tr><th scope="col">Lesson</th><th scope="col">Game</th><th scope="col">Expectation</th><th scope="col">Students practise</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><a href="../survey-desk/">Survey Desk</a></td><td>D1.1, D1.2</td><td>One- or two-variable data, continuous or discrete, the independent variable, mean, median, and the mean without an outlier.</td></tr>
+            <tr><td>2</td><td><a href="../graph-studio/">Graph Studio</a></td><td>D1.3</td><td>Which graph fits, circle graph angles (and working backwards), reading a scatter plot, histogram intervals, and an even scale.</td></tr>
+            <tr><td>Mid-unit</td><td><a href="../halfway-check/">Halfway Check (boss)</a></td><td>D1.1 to D1.3</td><td>A mix of Lessons 1 and 2, plus “Which graph?”.</td></tr>
+            <tr><td>3</td><td><a href="../trend-spotter/">Trend Spotter</a></td><td>D1.5</td><td>Describing a scatter plot (direction and strength), finding the outlier, predicting from a line of best fit, the change per unit, the effect of leaving out an outlier, and cause versus relationship.</td></tr>
+            <tr><td>4</td><td><a href="../fact-checker/">Fact Checker</a></td><td>D1.6</td><td>How many times as tall a bar looks when the axis starts above 0, and how many times as big it really is, fair samples, “x out of y” claims, naming the trick, and claims the data backs up.</td></tr>
+            <tr><td>Project</td><td><a href="../infographic-studio/">Infographic Studio</a></td><td>D1.4</td><td>Percent of the class, an honest headline, the infographic checklist, range, the mean from a table, and choosing a graph.</td></tr>
+            <tr><td>Review</td><td><a href="../deadline-day/">Deadline Day (boss)</a></td><td>All</td><td>The whole unit in the order of the test.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Matches the Unit 7 materials</h2>
+      <ul>
+        <li>The story is the unit’s: Amara checks the numbers at the school news site’s data desk.</li>
+        <li>Contexts follow the lessons and the class survey: sleep, screen time, trips to school, hand spans, texts, hot chocolate sales, free throws, used bikes.</li>
+        <li>Metric only, spaces for thousands, and fractions written as 1/2. Names are made up.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <ul>
+        <li>No logins, no accounts and no names. Nothing students type is sent anywhere. The site is set up to block it from contacting any server.</li>
+        <li>Stars are saved only in the browser on that device. On a shared Chromebook, use <strong>Reset my stars</strong> at the bottom of the home screen.</li>
+        <li>Because stars stay on the device, the site can’t show you student results. Ask students to show you their stars, or use your exit tickets.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../assets/js/teacher.js"></script>
+</body>
+</html>

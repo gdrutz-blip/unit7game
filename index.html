@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'">
+  <title>Amara's Data Desk</title>
+  <meta name="description" content="Grade 8 Unit 7 practice games: data literacy at Amara's Data Desk.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="home">
+  <header class="home-header">
+    <h1>Amara's Data Desk</h1>
+    <p class="lede">Unit 7: Data Literacy. Amara checks the numbers before the school news site posts them. Pick a stop to play after each lesson. Calculators are allowed: open the 🧮 Calculator or the 📐 Toolkit in any game.</p>
+  </header>
+
+  <main>
+    <div class="cabinet">
+      <div class="marquee" aria-hidden="true">DATA DESK · PICK A STOP</div>
+      <div class="screen">
+        <ol class="tiles" aria-label="Games">
+          <li>
+            <a class="tile live" href="survey-desk/" data-game="survey-desk">
+              <span class="tile-lesson">Lesson 1</span>
+              <span class="tile-icon" aria-hidden="true">📋</span>
+              <span class="tile-name">Survey Desk</span>
+              <span class="tile-skill">One- and two-variable data, mean and median</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="graph-studio/" data-game="graph-studio">
+              <span class="tile-lesson">Lesson 2</span>
+              <span class="tile-icon" aria-hidden="true">📊</span>
+              <span class="tile-name">Graph Studio</span>
+              <span class="tile-skill">Scatter plots and choosing graphs</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live boss" href="halfway-check/" data-game="halfway-check">
+              <span class="tile-lesson">Mid-unit · Boss</span>
+              <span class="tile-icon" aria-hidden="true">🗞️</span>
+              <span class="tile-name">Halfway Check</span>
+              <span class="tile-skill">Lessons 1 and 2</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="trend-spotter/" data-game="trend-spotter">
+              <span class="tile-lesson">Lesson 3</span>
+              <span class="tile-icon" aria-hidden="true">📈</span>
+              <span class="tile-name">Trend Spotter</span>
+              <span class="tile-skill">Describing relationships, lines of best fit</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="fact-checker/" data-game="fact-checker">
+              <span class="tile-lesson">Lesson 4</span>
+              <span class="tile-icon" aria-hidden="true">🔍</span>
+              <span class="tile-name">Fact Checker</span>
+              <span class="tile-skill">Misleading graphs and data arguments</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="infographic-studio/" data-game="infographic-studio">
+              <span class="tile-lesson">Project</span>
+              <span class="tile-icon" aria-hidden="true">🖼️</span>
+              <span class="tile-name">Infographic Studio</span>
+              <span class="tile-skill">Building an honest infographic</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live boss" href="deadline-day/" data-game="deadline-day">
+              <span class="tile-lesson">Unit review · Boss</span>
+              <span class="tile-icon" aria-hidden="true">📰</span>
+              <span class="tile-name">Deadline Day</span>
+              <span class="tile-skill">The whole unit</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+      <div class="controls" aria-hidden="true"><span class="stick"></span><span class="btn-dot a"></span><span class="btn-dot b"></span></div>
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <p>Your stars are saved on this device only. Nothing is sent anywhere.</p>
+    <button type="button" class="link-button" id="reset-progress">Reset my stars</button>
+    <p><a href="teacher/">For teachers: how to use this site</a></p>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
