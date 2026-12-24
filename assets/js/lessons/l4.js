@@ -133,9 +133,30 @@
     });
   }
 
+  function spinQ(name) {
+    var b = U.pick(BARSETS), lo, hi, k, st;
+    do {
+      lo = U.randInt(40, 80); hi = lo + U.pick([2, 3, 4, 5, 6]); k = U.randInt(3, 7);
+      st = (k * lo - hi) / (k - 1);
+    } while (st !== Math.floor(st) || st <= 0 || st >= lo);
+    return new U.Q({
+      prompt: 'A spin doctor wants the ' + b.cats[1] + ' bar (' + hi + ') to <strong>look ' + k + ' times as tall</strong> as the ' + b.cats[0] +
+        ' bar (' + lo + '). ' + name + ' works out the trick: where would the vertical axis have to start?',
+      before: U.fig.bars(b.cats, [lo, hi], { ylabel: b.y, start: 0, max: Math.ceil((hi + 1) / 10) * 10, step: 10, title: 'The honest graph starts at 0.' }),
+      fields: [{ label: 'Start the axis at', kind: 'num', answer: st, tol: 0.01,
+        mistakes: [{ value: 0, msg: 'Starting at 0 is the honest graph. The trick is to start higher.' },
+          { test: function (v) { return v !== st; }, msg: 'Check it: measure each bar from your start (value − start) and divide. Do you get ' + k + '?' }] }],
+      success: 'Start at ' + st + ': the bars are ' + (hi - st) + ' and ' + (lo - st) + ' tall, and ' + (hi - st) + ' ÷ ' + (lo - st) + ' = ' + k + '.',
+      hint: '<p>Try a start. Measure each bar from it (value − start) and divide. Too small? Start higher. Or solve ' + hi + ' − s = ' + k + ' × (' + lo + ' − s).</p>',
+      solution: U.steps([hi + ' − s = ' + k + ' × (' + lo + ' − s)', hi + ' − s = ' + (k * lo) + ' − ' + k + 's', (k - 1) + 's = ' + (k * lo - hi),
+        's = <strong>' + st + '</strong>', 'Check: ' + (hi - st) + ' ÷ ' + (lo - st) + ' = ' + k + '. Same numbers, very different picture.'])
+    });
+  }
+
   function make(index, nextName) {
     var name = nextName();
-    return [looksQ, reallyQ, sampleQ, percentQ, trickQ, claimQ][index](name);
+    return [looksQ, reallyQ, sampleQ, percentQ, trickQ, claimQ, spinQ][index](name);
   }
+  make.questions = 7;
   U.BANK.l4 = make;
 })();

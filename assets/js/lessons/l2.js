@@ -136,10 +136,39 @@
     });
   }
 
+  var WRONG = [
+    ['A line graph joins the number of votes for four apps: Netflix, TikTok, YouTube, Spotify.', 'Bar graph',
+     'The votes change from app to app as if time were passing between them'],
+    ['A circle graph shows four students’ hours of sleep last night: 8.5, 7.5, 9 and 8.25.', 'Bar graph',
+     'The four sleeps are parts of one whole, as if they shared the sleep'],
+    ['A line graph joins six students’ screen time and sleep in the order they were asked, so the line zigzags.', 'Scatter plot',
+     'You can read sleep for values between students, and the zigzag is a path'],
+    ['A bar graph has one bar for each of 30 students’ trip times, in alphabetical order.', 'Histogram',
+     'The order of names matters, and it hides which trip times are typical'],
+    ['A circle graph shows the number of visitors to a site in each month from Sep to Jan.', 'Line graph',
+     'The months are parts of a whole, and it hides whether visitors went up or down']];
+  function wrongQ(name) {
+    var w = U.pick(WRONG), opts = U.TOOLS.slice();
+    var claims = U.shuffle(WRONG.map(function (x) { return x[2]; }).filter(function (c) { return c !== w[2]; })).slice(0, 2).concat([w[2]]);
+    claims = U.shuffle(claims);
+    return new U.Q({
+      prompt: name + ' finds a graph of the wrong type.',
+      before: '<p class="scene">' + w[0] + '</p>',
+      fields: [{ label: 'What does it accidentally tell readers?', kind: 'choice', options: claims, answer: claims.indexOf(w[2]),
+          mistakes: [{ test: function () { return true; }, msg: 'Picture the graph. What would a reader think the line, slices or bars mean?' }] },
+        { label: 'Which graph should it have been?', kind: 'choice', options: opts, answer: opts.indexOf(w[1]),
+          mistakes: [{ test: function () { return true; }, msg: 'Look at the data: ' + U.TOOL_CLUES[w[1]] + '.' }] }],
+      success: 'Wrong graph, wrong message. A ' + w[1].toLowerCase() + ' fits: ' + U.TOOL_CLUES[w[1]] + '.',
+      hint: '<p>Ask what a reader would believe from the shape: a line suggests change from point to point, slices suggest parts of one whole.</p>',
+      solution: '<p>It suggests: ' + w[2].charAt(0).toLowerCase() + w[2].slice(1) + '. Use a <strong>' + w[1].toLowerCase() + '</strong>: ' + U.TOOL_CLUES[w[1]] + '.</p>'
+    });
+  }
+
   function make(index, nextName) {
     var name = nextName();
-    return [graphQ, angleQ, readQ, histQ, scaleQ, backAngleQ][index](name);
+    return [graphQ, angleQ, readQ, histQ, scaleQ, backAngleQ, wrongQ][index](name);
   }
+  make.questions = 7;
   U.BANK.l2 = make;
   U.graphQ = graphQ;
 })();
